@@ -34,8 +34,6 @@ services:
       - PIA_PASS=/run/secrets/pia_vpn_pass
       - PREFERRED_REGION=uk_southampton
       #- PREFERRED_REGION=uk_2
-    volumes:
-      - /home/mowley:/home/mowley
 
     healthcheck:
       test: ["CMD-SHELL", "pgrep -af port_forwarding.sh && ping -c 1 -I pia privateinternetaccess.com"]
