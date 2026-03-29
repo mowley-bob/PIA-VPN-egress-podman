@@ -1,0 +1,3 @@
+[Build]
+ImageTag=localhost/local/pia_wireguard
+SetWorkingDirectory=/home/mowley/git-clones/PIA-VPN-egress-podman/pia_wireguard

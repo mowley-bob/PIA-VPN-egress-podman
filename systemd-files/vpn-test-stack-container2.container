@@ -1,0 +1,5 @@
+[Container]
+Entrypoint=["sleep","infinity"]
+Image=docker.io/archlinux
+Network=container:wireguard_test_vpn_egress
+Pod=vpn-test-stack.pod

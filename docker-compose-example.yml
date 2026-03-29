@@ -1,0 +1,49 @@
+name: vpn-test-stack
+services:
+  container1:
+    image: docker.io/archlinux
+    network_mode: "container:wireguard_test_vpn_egress"
+    entrypoint: ["sleep", "infinity"]
+    # depends_on:
+    #   wireguard-test:
+    #     condition:  service_healthy
+
+
+  container2:
+    image: docker.io/archlinux
+    network_mode: "container:wireguard_test_vpn_egress"
+    entrypoint: ["sleep", "infinity"]
+    # depends_on:
+    #   wireguard-test:
+    #     condition:  service_healthy
+
+  wireguard_test:
+    container_name: wireguard_test_vpn_egress
+    build:
+      context: pia_wireguard
+      tags:
+        - localhost/local/pia_wireguard
+    secrets:
+      - pia_vpn_pass
+    network_mode: "slirp4netns:outbound_addr=192.168.1.1"
+    cap_add:
+      - NET_ADMIN
+    privileged: true
+    environment:
+      - PIA_USER=<user_name>
+      - PIA_PASS=/run/secrets/pia_vpn_pass
+      - PREFERRED_REGION=uk_southampton
+      #- PREFERRED_REGION=uk_2
+    volumes:
+      - /home/mowley:/home/mowley
+
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep -af port_forwarding.sh && ping -c 1 -I pia privateinternetaccess.com"]
+      interval: 30s
+      start_period: 60s
+      retries:  5
+
+
+secrets:
+  pia_vpn_pass:
+    external: true

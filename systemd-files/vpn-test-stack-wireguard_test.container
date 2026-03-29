@@ -1,0 +1,14 @@
+[Container]
+AddCapability=NET_ADMIN
+ContainerName=wireguard_test_vpn_egress
+Environment=PIA_USER=<user_name> PIA_PASS=/run/secrets/pia_vpn_pass PREFERRED_REGION=uk_southampton
+HealthCmd=pgrep -af port_forwarding.sh && ping -c 1 -I pia privateinternetaccess.com
+HealthInterval=30s
+HealthRetries=5
+HealthStartPeriod=1m
+Image=pia_wireguard.build
+Network=slirp4netns:outbound_addr=192.168.1.1
+Pod=vpn-test-stack.pod
+PodmanArgs=--privileged
+Secret=pia_vpn_pass
+Volume=/home/mowley:/home/mowley
